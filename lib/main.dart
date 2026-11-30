@@ -20,6 +20,7 @@ import 'home_shell.dart';
 import 'l10n/app_localizations.dart';
 import 'main_screen.dart';
 import 'managed_config_service.dart';
+import 'permissions_screen.dart';
 import 'preferences.dart';
 import 'sign_in_screen.dart';
 
@@ -161,6 +162,11 @@ class _RootState extends State<_Root> {
     super.initState();
     ErpService.changes.addListener(_changed);
     _keepTrackingOnlyPhones();
+    // step-by-step permission setup on app open, until everything is allowed
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final ctx = navigatorKey.currentContext;
+      if (ctx != null && ctx.mounted) PermissionsScreen.showIfNeeded(ctx);
+    });
   }
 
   @override

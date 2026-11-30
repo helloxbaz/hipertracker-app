@@ -14,6 +14,18 @@ class MainActivity : FlutterActivity() {
     private var pipWanted = false
     private var pipChannel: MethodChannel? = null
     private var navChannel: MethodChannel? = null
+    // step-by-step permission setup (Allow dialogs, or the right settings page)
+    private val permissions by lazy { AppPermissions(this) }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        this.permissions.onPermissionResult(requestCode)
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        permissions.onActivityResult(requestCode, resultCode)
+    }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
@@ -87,6 +99,8 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "org.traccar.client/permissions")
+            .setMethodCallHandler { call, result -> permissions.handle(call, result) }
         pipChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "org.traccar.client/pip").also {
             it.setMethodCallHandler { call, result ->
                 when (call.method) {

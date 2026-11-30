@@ -1,12 +1,12 @@
 import 'dart:developer' as developer;
 import 'dart:io';
 
-import 'package:app_settings/app_settings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:traccar_client/main.dart';
 import 'package:traccar_client/password_service.dart';
+import 'package:traccar_client/permissions_screen.dart';
 import 'package:traccar_client/preferences.dart';
 import 'package:traccar_client/trip_card.dart';
 
@@ -186,10 +186,8 @@ class MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
           const SizedBox(height: 12),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: HsColors.danger),
-            onPressed: () => AppSettings.openAppSettings(
-              type: isOff ? AppSettingsType.location : AppSettingsType.settings,
-            ),
-            child: Text(isOff ? 'Turn on location' : 'Open app settings'),
+            onPressed: () => PermissionsScreen.open(context),
+            child: Text(isOff ? 'Turn on location' : 'Allow location'),
           ),
         ]),
       ),

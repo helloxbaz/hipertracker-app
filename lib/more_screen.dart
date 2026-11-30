@@ -7,6 +7,7 @@ import 'leave_screen.dart';
 import 'log_screen.dart';
 import 'trips_screen.dart';
 import 'password_service.dart';
+import 'permissions_screen.dart';
 import 'preferences.dart';
 import 'settings_screen.dart';
 import 'status_screen.dart';
@@ -102,6 +103,12 @@ class _MoreScreenState extends State<MoreScreen> {
           ]),
         ),
         const SizedBox(height: 16),
+        HsTile(
+          icon: Icons.verified_user_outlined,
+          title: 'Permissions',
+          subtitle: 'Location, notifications and battery, step by step',
+          onTap: () => PermissionsScreen.open(context),
+        ),
         if (connected && (Preferences.instance.getBool(Preferences.isManager) ?? false))
           HsTile(
             icon: Icons.groups_2_outlined,

@@ -75,4 +75,6 @@ flutter {
 dependencies {
     // FileProvider for installing in-app updates
     implementation("androidx.core:core-ktx:1.13.1")
+    // the one-tap "Turn on location" dialog in the permission setup
+    implementation("com.google.android.gms:play-services-location:21.3.0")
 }
