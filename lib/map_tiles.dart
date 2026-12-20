@@ -10,4 +10,4 @@ TileLayer hsTiles({bool satellite = false}) => TileLayer(
       userAgentPackageName: 'org.traccar.client',
     );
 
-const hsAttribution = RichAttributionWidget(attributions: [TextSourceAttribution('Map data © Google')]);
+final hsAttribution = SimpleAttributionLayer.singleLink(text: 'Map data © Google');
