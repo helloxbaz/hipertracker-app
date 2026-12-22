@@ -4,6 +4,8 @@ name: Build HiperTracker APK
 # - The install link in the README always points at the newest one:
 #   https://github.com/helloxbaz/hipertracker-app/releases/latest/download/HiperTracker.apk
 # - Installed apps see the new release and offer an in-app update (lib/update_service.dart).
+# - HiperTracker-Play.aab in the same release is the Google Play version (com.hipersign.hipertracker):
+#   upload it in Play Console. It is signed with the same key, which Play uses as the upload key.
 #
 # Needs these repository secrets (Settings -> Secrets and variables -> Actions), all from the
 # same signing key every time, or phones will refuse to update:
@@ -83,12 +85,20 @@ jobs:
           flutter pub get
           GMAPS=false
           if [ -n "$MAPS_API_KEY" ]; then GMAPS=true; else echo "::warning::No MAPS_API_KEY secret: the trip screen uses OpenStreetMap"; fi
-          flutter build apk --release \
+          # direct APK (org.traccar.client): installed from GitHub, updates itself
+          flutter build apk --release --flavor direct \
             --build-number=${{ steps.version.outputs.build }} \
             --dart-define=BUILD_NUMBER=${{ steps.version.outputs.build }} \
             --dart-define=UPDATE_REPO=${{ github.repository }} \
             --dart-define=GMAPS=$GMAPS
-          cp build/app/outputs/flutter-apk/app-release.apk HiperTracker.apk
+          cp build/app/outputs/flutter-apk/app-direct-release.apk HiperTracker.apk
+          # Google Play bundle (com.hipersign.hipertracker): upload to Play Console; Play updates it
+          flutter build appbundle --release --flavor play \
+            --build-number=${{ steps.version.outputs.build }} \
+            --dart-define=BUILD_NUMBER=${{ steps.version.outputs.build }} \
+            --dart-define=STORE=play \
+            --dart-define=GMAPS=$GMAPS
+          cp build/app/outputs/bundle/playRelease/app-play-release.aab HiperTracker-Play.aab
 
       - name: Publish release
         uses: softprops/action-gh-release@v3
@@ -98,4 +108,6 @@ jobs:
           name: HiperTracker ${{ steps.version.outputs.name }} (build ${{ steps.version.outputs.build }})
           body: ${{ steps.version.outputs.notes }}
           make_latest: true
-          files: HiperTracker.apk
+          files: |
+            HiperTracker.apk
+            HiperTracker-Play.aab

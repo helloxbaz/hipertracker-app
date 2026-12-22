@@ -6,6 +6,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'store.dart';
+
 /// Checks GitHub for a newer HiperTracker build and offers to install it.
 ///
 /// Every push to the repo's main branch builds an APK and publishes it as a GitHub
@@ -28,6 +30,15 @@ class UpdateService {
   /// Safe to call often (app start, app resume); it only checks GitHub every few hours
   /// unless [force] is set.
   static Future<void> check(BuildContext context, {bool force = false}) async {
+    // The Play Store build is updated by Google Play.
+    if (playStore) {
+      if (force && context.mounted) {
+        ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+          const SnackBar(content: Text('Updates come from the Google Play Store.')),
+        );
+      }
+      return;
+    }
     // Builds made without a build number (local/dev builds) never nag.
     if (!Platform.isAndroid || buildNumber == 0 || _dialogOpen) return;
     final now = DateTime.now();

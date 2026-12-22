@@ -1,0 +1,26 @@
+{
+  "project_info": {
+    "project_number": "39016471396",
+    "firebase_url": "https://traccar-client-app.firebaseio.com",
+    "project_id": "traccar-client-app",
+    "storage_bucket": "traccar-client-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:39016471396:android:00000000000000000000ff",
+        "android_client_info": {
+          "package_name": "com.hipersign.hipertracker"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "unused-play-build-has-no-firebase"
+        }
+      ],
+      "services": {}
+    }
+  ],
+  "configuration_version": "1"
+}

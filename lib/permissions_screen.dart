@@ -81,7 +81,8 @@ class PermissionStep {
       key: 'location',
       icon: Icons.location_on_outlined,
       title: 'Allow location',
-      why: 'Choose "Precise" and "While using the app" so check in and trips are exact.',
+      why: 'HiperTracker collects your location to record check in, check out, trips and visits. '
+          'Choose "Precise" and "While using the app".',
       button: 'Allow',
       hint: 'Tap Permissions > Location > "Allow only while using the app" and turn on "Use precise location", then come back.',
     ),
@@ -89,7 +90,8 @@ class PermissionStep {
       key: 'background',
       icon: Icons.share_location,
       title: 'Allow all the time',
-      why: 'Tracking keeps working when the screen is off or another app is open.',
+      why: 'HiperTracker collects location data to track your work trips even when the app is closed or not in use, '
+          'only between check in and check out. It is shared only with your company.',
       button: 'Allow',
       hint: 'Choose "Allow all the time", then press back to return to HiperTracker.',
       minSdk: 29,

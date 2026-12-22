@@ -23,6 +23,7 @@ import 'managed_config_service.dart';
 import 'permissions_screen.dart';
 import 'preferences.dart';
 import 'sign_in_screen.dart';
+import 'store.dart';
 
 final messengerKey = GlobalKey<ScaffoldMessengerState>();
 final navigatorKey = GlobalKey<NavigatorState>();
@@ -30,12 +31,15 @@ final mainScreenKey = GlobalKey<MainScreenState>();
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
-  FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
-  PlatformDispatcher.instance.onError = (error, stack) {
-    FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
-    return true;
-  };
+  if (!playStore) {
+    // crash reports and server push (the Play build has no Firebase project of its own yet)
+    await Firebase.initializeApp();
+    FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
+    PlatformDispatcher.instance.onError = (error, stack) {
+      FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+      return true;
+    };
+  }
   // a screen that fails shows what went wrong (instead of a plain grey screen), so it can be reported
   ErrorWidget.builder = (details) => Material(
         color: const Color(0xFFFDECEC),
@@ -52,7 +56,7 @@ void main() async {
   await Preferences.init();
   await GeolocationService.tracker.init(Preferences.buildConfig());
   await PasswordService.migrate();
-  await PushService.init();
+  if (!playStore) await PushService.init();
   await ManagedConfigService.init();
   BatterySaver.start();
   runApp(const MainApp());

@@ -49,6 +49,20 @@ android {
             }
         }
     }
+    // Two versions from the same code:
+    //  direct - the APK on GitHub (package org.traccar.client) with the in-app updater, for phones set up so far
+    //  play   - Google Play (package com.hipersign.hipertracker), updated by Play, no updater, no Firebase yet
+    flavorDimensions += "store"
+    productFlavors {
+        create("direct") {
+            dimension = "store"
+        }
+        create("play") {
+            dimension = "store"
+            applicationId = "com.hipersign.hipertracker"
+        }
+    }
+
     buildTypes {
         release {
             if (keystorePropertiesFile.exists()) {
