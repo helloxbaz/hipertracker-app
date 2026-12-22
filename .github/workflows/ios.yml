@@ -1,0 +1,44 @@
+name: Build HiperTracker iOS
+
+# Checks that the iPhone version builds (unsigned) on a Mac. Signing and the upload to App Store Connect
+# / TestFlight are added once the Apple Developer account is active (certificate + API key as secrets).
+# Mac minutes cost 10x on GitHub, so this runs only when iOS files change, or by hand from the Actions tab.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ios/**'
+      - 'pubspec.yaml'
+      - '.github/workflows/ios.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ios-build
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.9
+          cache: true
+
+      - name: Build (no signing)
+        run: |
+          flutter pub get
+          flutter build ios --release --no-codesign \
+            --build-number=$((2000 + ${{ github.run_number }})) \
+            --dart-define=STORE=appstore \
+            --dart-define=GMAPS=false
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: HiperTracker-iOS-unsigned
+          path: build/ios/iphoneos/Runner.app
+          retention-days: 7

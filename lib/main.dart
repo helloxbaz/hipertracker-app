@@ -31,7 +31,7 @@ final mainScreenKey = GlobalKey<MainScreenState>();
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  if (!playStore) {
+  if (useFirebase) {
     // crash reports and server push (the Play build has no Firebase project of its own yet)
     await Firebase.initializeApp();
     FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
@@ -56,7 +56,7 @@ void main() async {
   await Preferences.init();
   await GeolocationService.tracker.init(Preferences.buildConfig());
   await PasswordService.migrate();
-  if (!playStore) await PushService.init();
+  if (useFirebase) await PushService.init();
   await ManagedConfigService.init();
   BatterySaver.start();
   runApp(const MainApp());
